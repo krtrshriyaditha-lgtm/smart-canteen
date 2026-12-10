@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6b35">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Smart Canteen">
+    <title>Student Portal - Smart Canteen Pre-Order</title>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="student-header">
+        <h1>Smart Canteen — Student Portal</h1>
+        <div class="header-actions">
+            <button type="button" id="install-app-btn" class="logout-btn hidden">Install App</button>
+            <span class="badge">{{ student_name }} ({{ student_email }})</span>
+            <a href="/student/logout" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="status-banner slot-header-bar">
+            <div>
+                <label for="time_slot"><strong>Choose Pickup Slot:</strong></label>
+                <select id="time_slot" required onchange="onStudentSlotChange()">
+                    {% for slot in time_slots %}
+                    <option value="{{ slot }}">{{ slot }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                Selected Slot Queue Load: <strong id="live-wait">0 mins</strong>
+            </div>
+        </div>
+
+        <section class="queue-predictor-note" aria-label="Queue Time Predictor Info">
+            <strong>How Queue Estimates Work:</strong>
+            <span>When an order becomes Ready, its prep time leaves the active queue, reducing later estimates.</span>
+        </section>
+
+        <section class="menu-grid" id="student-menu-grid">
+            {% for item in menu %}
+            <div class="card">
+                <h3>{{ item.name }}</h3>
+                <p class="price">₹{{ item.price }}</p>
+                <p class="prep">Prep Time: {{ item.prep_time }} mins</p>
+                <button type="button" onclick="selectItem('{{ item.name }}', {{ item.prep_time }})">
+                    Select Item
+                </button>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section class="order-box">
+            <h2>Book Your Pre-Order</h2>
+            <form id="order-form">
+                <label>Student Name:</label>
+                <input type="text" id="student_name" value="{{ student_name }}" readonly required>
+
+                <label>Selected Food Item:</label>
+                <input type="text" id="item_name" placeholder="Click 'Select Item' above" readonly required>
+                <input type="hidden" id="prep_time">
+
+                <label>Quantity:</label>
+                <input type="number" id="quantity" value="1" min="1" max="10" required>
+
+                <button type="submit" class="primary-btn">Confirm Pre-Order</button>
+            </form>
+
+            <div id="order-confirmation" class="confirmation hidden"></div>
+        </section>
+
+        <!-- Live Placed Orders & Status Board -->
+        <section class="order-box">
+            <h2>Live Order Status Board</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Token #</th>
+                        <th>Student</th>
+                        <th>Item (Qty)</th>
+                        <th>Pickup Slot</th>
+                        <th>Est. Wait</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="student-orders-body">
+                    <tr><td colspan="7">Loading placed orders...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

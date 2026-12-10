@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Display - Smart Canteen Staff</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=2) }}">
+</head>
+<body>
+    <header class="kitchen-header">
+        <h1>Canteen Kitchen Display System</h1>
+        <div class="header-actions">
+            <span class="badge staff-badge">Staff Only • Live Auto-Refresh</span>
+            <a href="/logs" class="logout-btn">View Logs</a>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="status-banner kitchen-banner">
+            Total Active Kitchen Workload: <strong id="kitchen-total-wait">0 mins</strong>
+        </div>
+
+        <!-- Section 1: Live Incoming Orders Classified by Time Slot -->
+        <div class="slot-filter-bar">
+            <h2 class="section-title" style="margin: 0;">Active Order Queue by Time Slot (FIFO)</h2>
+            <div>
+                <label for="queue_slot_filter"><strong>Filter Slot:</strong></label>
+                <select id="queue_slot_filter" onchange="loadKitchenQueue()">
+                    <option value="ALL">All Active Time Slots</option>
+                    {% for slot in time_slots %}
+                    <option value="{{ slot }}">{{ slot }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div id="queue-by-slot">
+            <div class="order-box" style="margin-top: 0;">Loading active orders...</div>
+        </div>
+
+        <!-- Section 2: Menu & Time-Slot Availability Management -->
+        <section class="menu-manager">
+            <h2 class="section-title">Manage Menu & Time-Slot Availability</h2>
+            
+            <form id="add-dish-form" class="inline-form">
+                <input type="text" id="new_dish_name" placeholder="Dish Name (e.g., Samosa)" required>
+                <input type="number" id="new_dish_price" placeholder="Price (₹)" min="1" required>
+                <input type="number" id="new_dish_prep" placeholder="Prep Time (mins)" min="1" required>
+                <button type="submit" class="primary-btn">Add Dish</button>
+            </form>
+
+            <div class="slot-filter-bar">
+                <label for="kitchen_slot_select"><strong>Manage Availability For Time Slot:</strong></label>
+                <select id="kitchen_slot_select" onchange="loadKitchenMenu()">
+                    {% for slot in time_slots %}
+                    <option value="{{ slot }}">{{ slot }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dish Name</th>
+                        <th>Price</th>
+                        <th>Prep Time</th>
+                        <th>Slot Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="kitchen-menu-body">
+                    <tr><td colspan="5">Loading menu items...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js', v=2) }}"></script>
+</body>
+</html>

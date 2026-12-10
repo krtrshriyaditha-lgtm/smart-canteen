@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs Login - Smart Canteen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="kitchen-header">
+        <h1>Smart Canteen — Audit Logs</h1>
+        <span class="badge staff-badge">Logs Admin Only</span>
+    </header>
+
+    <main class="container">
+        <section class="order-box login-box">
+            <h2>Audit Logs Login</h2>
+
+            {% if error %}
+            <div class="error-banner">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/logs/login">
+                <label for="username">Logs Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter logs username" required autofocus>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+                <button type="submit" class="primary-btn">Login to Audit Logs</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6b35">
+    <title>Student Login - Smart Canteen</title>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="student-header">
+        <h1>Smart Canteen — Student Portal</h1>
+        <span class="badge">Gmail Login</span>
+    </header>
+
+    <main class="container">
+        <section class="order-box login-box">
+            <h2>Student Login</h2>
+
+            {% if error %}
+            <div class="error-banner">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/student/login">
+                <label for="email">Gmail ID:</label>
+                <input type="email" id="email" name="email" placeholder="yourname@gmail.com" pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$" title="Please enter a valid @gmail.com address" required autofocus>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+                <button type="submit" class="primary-btn">Login to Student Portal</button>
+            </form>
+
+            <p style="margin-top: 14px; text-align: center;">
+                New student? <a href="/student/signup"><strong>Sign up with Gmail</strong></a>
+            </p>
+        </section>
+    </main>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Login - Smart Canteen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="kitchen-header">
+        <h1>Smart Canteen — Kitchen Access</h1>
+        <span class="badge staff-badge">Authorized Staff Only</span>
+    </header>
+
+    <main class="container">
+        <section class="order-box login-box">
+            <h2>Kitchen Staff Login</h2>
+            
+            {% if error %}
+            <div class="error-banner">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/login">
+                <label for="username">Staff Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter username" required autofocus>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+                <button type="submit" class="primary-btn">Login to Kitchen Dashboard</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

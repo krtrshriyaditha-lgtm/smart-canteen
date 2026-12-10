@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs - Smart Canteen Staff</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="kitchen-header">
+        <h1>Smart Canteen — Live Audit Logs</h1>
+        <div class="header-actions">
+            <span class="badge staff-badge">Auto-Refresh: 5s</span>
+            <a href="/kitchen" class="logout-btn">Kitchen Display</a>
+            <a href="/logs/logout" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="status-banner kitchen-banner">
+            Last updated: <strong id="logs-last-updated">Loading...</strong>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Timestamp</th>
+                    <th>Actor</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody id="logs-body">
+                <tr><td colspan="5">Loading audit logs...</td></tr>
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        async function loadLogs() {
+            try {
+                const res = await fetch('/api/logs');
+                if (res.status === 401) {
+                    window.location.href = '/logs/login';
+                    return;
+                }
+                const logs = await res.json();
+                const tbody = document.getElementById('logs-body');
+
+                if (!logs.length) {
+                    tbody.innerHTML = '<tr><td colspan="5">No audit logs recorded yet.</td></tr>';
+                } else {
+                    tbody.innerHTML = logs.map(log => `
+                        <tr>
+                            <td>#${escapeHtml(log.log_id)}</td>
+                            <td>${escapeHtml(log.timestamp)}</td>
+                            <td>${escapeHtml(log.actor)}</td>
+                            <td><strong>${escapeHtml(log.action)}</strong></td>
+                            <td>${escapeHtml(log.details)}</td>
+                        </tr>
+                    `).join('');
+                }
+                document.getElementById('logs-last-updated').textContent = new Date().toLocaleTimeString();
+            } catch (err) {
+                console.error('Failed to load logs:', err);
+            }
+        }
+
+        loadLogs();
+        setInterval(loadLogs, 5000);
+    </script>
+</body>
+</html>
