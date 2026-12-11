@@ -11,7 +11,9 @@ import time
 app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-LOG_FILE = os.path.join(BASE_DIR, "canteen.log")
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+DATA_DIR = "/tmp" if IS_VERCEL else BASE_DIR
+LOG_FILE = os.path.join(DATA_DIR, "canteen.log")
 
 logger = logging.getLogger("smart_canteen")
 logger.setLevel(logging.INFO)
@@ -26,7 +28,7 @@ def _get_or_create_secret_key():
     env_key = os.environ.get("SECRET_KEY")
     if env_key:
         return env_key
-    key_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".secret_key")
+    key_file = os.path.join(DATA_DIR, ".secret_key")
     if os.path.exists(key_file):
         with open(key_file, "r", encoding="utf-8") as f:
             stored = f.read().strip()
@@ -43,7 +45,7 @@ app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
 )
-DB_NAME = "canteen.db"
+DB_NAME = os.environ.get("DATABASE_PATH") or os.path.join(DATA_DIR, "canteen.db")
 
 DEFAULT_KITCHEN_USERNAME = "admin"
 DEFAULT_LOGS_USERNAME = "logsadmin"
@@ -630,6 +632,7 @@ def get_audit_logs():
         ).fetchall()
     return jsonify([dict(row) for row in rows])
 
+init_db()
+
 if __name__ == '__main__':
-    init_db()
     app.run(debug=True)
