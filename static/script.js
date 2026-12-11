@@ -203,30 +203,32 @@ async function loadKitchenQueue() {
                 <span class="slot-tag">${group.time_slot}</span>
                 <span><strong>${group.orders.length}</strong> order(s) • Slot Workload: <strong>${group.slot_wait} mins</strong></span>
             </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Token #</th>
-                        <th>Student</th>
-                        <th>Item (Qty)</th>
-                        <th>Prep Time</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${group.orders.map(order => `
+            <div class="table-responsive">
+                <table>
+                    <thead>
                         <tr>
-                            <td><strong>#${order.order_id}</strong></td>
-                            <td>${order.student_name}</td>
-                            <td>${order.item_name} (x${order.quantity})</td>
-                            <td>${order.total_prep_time} mins</td>
-                            <td>
-                                <button class="ready-btn" onclick="markReady(${order.order_id})">Mark Ready</button>
-                            </td>
+                            <th>Token #</th>
+                            <th>Student</th>
+                            <th>Item (Qty)</th>
+                            <th>Prep Time</th>
+                            <th>Action</th>
                         </tr>
-                    `).join('')}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        ${group.orders.map(order => `
+                            <tr>
+                                <td><strong>#${order.order_id}</strong></td>
+                                <td>${order.student_name}</td>
+                                <td>${order.item_name} (x${order.quantity})</td>
+                                <td>${order.total_prep_time} mins</td>
+                                <td>
+                                    <button class="ready-btn" onclick="markReady(${order.order_id})">Mark Ready</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
         </div>
     `).join('');
 }

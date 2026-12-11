@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smart-canteen-v3';
+const CACHE_NAME = 'smart-canteen-v4';
 const STATIC_ASSETS = [
   '/static/style.css',
   '/static/script.js',

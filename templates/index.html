@@ -9,7 +9,7 @@
     <title>Student Portal - Smart Canteen Pre-Order</title>
     <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=3) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=4) }}">
 </head>
 <body>
     <header class="student-header">
@@ -81,26 +81,28 @@
                     <h2 id="orders-modal-title" style="margin: 0;">Live Order Status Board</h2>
                     <button type="button" class="close-modal-btn" onclick="closeOrdersModal()" aria-label="Close">&times;</button>
                 </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Token #</th>
-                            <th>Student</th>
-                            <th>Item (Qty)</th>
-                            <th>Pickup Slot</th>
-                            <th>Est. Wait</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="student-orders-body">
-                        <tr><td colspan="7">Loading placed orders...</td></tr>
-                    </tbody>
-                </table>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Token #</th>
+                                <th>Student</th>
+                                <th>Item (Qty)</th>
+                                <th>Pickup Slot</th>
+                                <th>Est. Wait</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-orders-body">
+                            <tr><td colspan="7">Loading placed orders...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </section>
         </div>
     </main>
 
-    <script src="{{ url_for('static', filename='script.js', v=3) }}"></script>
+    <script src="{{ url_for('static', filename='script.js', v=4) }}"></script>
 </body>
 </html>
