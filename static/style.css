@@ -135,3 +135,50 @@ th { background: #334155; color: white; }
     flex-wrap: wrap;
     gap: 0.5rem;
 }
+
+.orders-toggle-btn {
+    background: #0d9488;
+    color: white;
+    padding: 0.45rem 0.9rem;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+.orders-toggle-btn:hover { background: #0f766e; }
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+}
+.modal-overlay.hidden { display: none; }
+
+.modal-content {
+    width: 100%;
+    max-width: 900px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin-top: 0;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.close-modal-btn {
+    background: #e2e8f0;
+    color: #1e293b;
+    font-size: 1.25rem;
+    line-height: 1;
+    padding: 0.35rem 0.65rem;
+    border-radius: 5px;
+}
+.close-modal-btn:hover { background: #cbd5e1; }

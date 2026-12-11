@@ -74,6 +74,13 @@ async function loadStudentOrders() {
     const res = await fetch('/api/student-orders');
     const orders = await res.json();
 
+    const openBtn = document.getElementById('open-orders-btn');
+    if (openBtn) {
+        openBtn.textContent = orders.length > 0
+            ? `Live Order Status (${orders.length})`
+            : 'Live Order Status';
+    }
+
     if (orders.length === 0) {
         ordersBody.innerHTML = `<tr><td colspan="7">No active orders on the board.</td></tr>`;
         return;
@@ -317,6 +324,25 @@ loadKitchenQueue();
 loadKitchenMenu();
 setInterval(loadKitchenQueue, 5000);
 }
+
+function openOrdersModal() {
+    const modal = document.getElementById('orders-modal');
+    if (modal) {
+        modal.classList.remove('hidden');
+        loadStudentOrders();
+    }
+}
+
+function closeOrdersModal() {
+    const modal = document.getElementById('orders-modal');
+    if (modal) {
+        modal.classList.add('hidden');
+    }
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeOrdersModal();
+});
 
 // Student Portal PWA registration & install prompt
 if ('serviceWorker' in navigator && document.getElementById('order-form')) {

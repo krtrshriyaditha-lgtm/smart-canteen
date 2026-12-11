@@ -9,12 +9,13 @@
     <title>Student Portal - Smart Canteen Pre-Order</title>
     <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=3) }}">
 </head>
 <body>
     <header class="student-header">
         <h1>Smart Canteen — Student Portal</h1>
         <div class="header-actions">
+            <button type="button" id="open-orders-btn" class="orders-toggle-btn" onclick="openOrdersModal()">Live Order Status</button>
             <button type="button" id="install-app-btn" class="logout-btn hidden">Install App</button>
             <span class="badge">{{ student_name }} ({{ student_email }})</span>
             <a href="/student/logout" class="logout-btn">Logout</a>
@@ -73,28 +74,33 @@
             <div id="order-confirmation" class="confirmation hidden"></div>
         </section>
 
-        <!-- Live Placed Orders & Status Board -->
-        <section class="order-box">
-            <h2>Live Order Status Board</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Token #</th>
-                        <th>Student</th>
-                        <th>Item (Qty)</th>
-                        <th>Pickup Slot</th>
-                        <th>Est. Wait</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="student-orders-body">
-                    <tr><td colspan="7">Loading placed orders...</td></tr>
-                </tbody>
-            </table>
-        </section>
+        <!-- Live Placed Orders & Status Board (Clickable Modal) -->
+        <div id="orders-modal" class="modal-overlay hidden" onclick="if (event.target === this) closeOrdersModal()">
+            <section class="order-box modal-content" role="dialog" aria-modal="true" aria-labelledby="orders-modal-title">
+                <div class="modal-header">
+                    <h2 id="orders-modal-title" style="margin: 0;">Live Order Status Board</h2>
+                    <button type="button" class="close-modal-btn" onclick="closeOrdersModal()" aria-label="Close">&times;</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Token #</th>
+                            <th>Student</th>
+                            <th>Item (Qty)</th>
+                            <th>Pickup Slot</th>
+                            <th>Est. Wait</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-orders-body">
+                        <tr><td colspan="7">Loading placed orders...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
     </main>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js', v=3) }}"></script>
 </body>
 </html>
