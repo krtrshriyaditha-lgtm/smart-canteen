@@ -130,7 +130,6 @@ if (orderForm) {
     orderForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const payload = {
-            student_name: document.getElementById('student_name').value,
             item_name: document.getElementById('item_name').value,
             time_slot: document.getElementById('time_slot').value,
             prep_time: document.getElementById('prep_time').value,
@@ -163,7 +162,6 @@ if (orderForm) {
                 Predicted Wait Inside Slot: <strong>${data.estimated_wait} minutes</strong>
             `;
             document.getElementById('live-wait').textContent = `${data.new_slot_wait} mins`;
-            document.getElementById('student_name').value = '';
             document.getElementById('item_name').value = '';
             document.getElementById('quantity').value = 1;
             loadStudentOrders();

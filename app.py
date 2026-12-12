@@ -523,7 +523,8 @@ def place_order():
         return jsonify({"error": "Please log in to place an order."}), 401
 
     data = request.json
-    student_name = session.get('student_name') or data.get('student_name', '').strip()
+    # The authenticated account is authoritative for every order's student name.
+    student_name = (session.get('student_name') or '').strip()
     item_name = data.get('item_name')
     time_slot = data.get('time_slot', '').strip()
     prep_time = int(data.get('prep_time'))
