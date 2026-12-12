@@ -28,9 +28,10 @@
                 <label for="time_slot"><strong>Choose Pickup Slot:</strong></label>
                 <select id="time_slot" required onchange="onStudentSlotChange()">
                     {% for slot in time_slots %}
-                    <option value="{{ slot }}">{{ slot }}</option>
+                    <option value="{{ slot }}" {% if slot == selected_slot %}selected{% endif %}>{{ slot }} — {{ slot_statuses[slot] }}</option>
                     {% endfor %}
                 </select>
+                <small>Slot status is based on India Standard Time (IST). Completed and ongoing slots remain available to view.</small>
             </div>
             <div>
                 Selected Slot Queue Load: <strong id="live-wait">0 mins</strong>

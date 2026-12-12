@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for, send_from_directory, make_response
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import logging
 import os
 import re
@@ -86,6 +87,24 @@ TIME_SLOTS = [
     "04:45 PM - 05:00 PM",
     "05:00 PM - 05:15 PM"
 ]
+
+
+def get_student_slot_statuses():
+    """Return each pickup slot's status using Indian Standard Time."""
+    now = datetime.now(ZoneInfo("Asia/Kolkata"))
+    statuses = {}
+    for slot in TIME_SLOTS:
+        start_text, end_text = slot.split(" - ")
+        start = datetime.strptime(start_text, "%I:%M %p").time()
+        end = datetime.strptime(end_text, "%I:%M %p").time()
+        if now.time() < start:
+            status = "Upcoming"
+        elif now.time() < end:
+            status = "Ongoing"
+        else:
+            status = "Completed"
+        statuses[slot] = status
+    return statuses
 
 def init_db():
     with sqlite3.connect(DB_NAME) as conn:
@@ -316,10 +335,17 @@ def student_page():
     with sqlite3.connect(DB_NAME) as conn:
         conn.row_factory = sqlite3.Row
         menu = conn.execute("SELECT * FROM menu_items ORDER BY item_id ASC").fetchall()
+    slot_statuses = get_student_slot_statuses()
+    selected_slot = next(
+        (slot for slot in TIME_SLOTS if slot_statuses[slot] == "Ongoing"),
+        next((slot for slot in TIME_SLOTS if slot_statuses[slot] == "Upcoming"), TIME_SLOTS[0])
+    )
     return render_template(
         'index.html',
         menu=menu,
         time_slots=TIME_SLOTS,
+        slot_statuses=slot_statuses,
+        selected_slot=selected_slot,
         student_name=session.get('student_name', ''),
         student_email=session.get('student_email', '')
     )
